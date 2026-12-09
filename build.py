@@ -685,6 +685,11 @@ def main():
           + "\n".join("  <url><loc>{}/{}</loc></url>".format(SITE_URL.rstrip("/"), u) for u in urls)
           + "\n</urlset>\n")
 
+    # The book-style home page (theme/home.html) replaces the generated one.
+    book = os.path.join(THEME, "home.html")
+    if os.path.exists(book):
+        shutil.copy(book, os.path.join(OUT, "index.html"))
+
     print("Built {} pieces into public/".format(len(posts)))
 
 
